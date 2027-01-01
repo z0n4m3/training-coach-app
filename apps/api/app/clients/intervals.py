@@ -25,3 +25,16 @@ class IntervalsClient:
         if response.status_code == 204 or not response.content:
             return []
         return response.json()
+
+    def activity_streams(self, activity_id: str) -> list[dict]:
+        from urllib.parse import quote
+
+        url = f"{self.base_url}/activity/{quote(activity_id, safe='')}/streams.json"
+        response = httpx.get(
+            url,
+            params={"types": "time,watts,heartrate,cadence"},
+            auth=self.auth,
+            timeout=self.timeout_s,
+        )
+        response.raise_for_status()
+        return response.json()

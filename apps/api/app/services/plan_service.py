@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from datetime import timezone
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -265,7 +266,9 @@ class PlanService:
         week_id: uuid.UUID,
         athlete_id: uuid.UUID,
         payload: PlannedSessionCreate,
+        *, commit: bool = True,
     ) -> dict:
+        self.db.scalar(select(Athlete).where(Athlete.id == athlete_id).with_for_update())
         week = self._owned_week(
             week_id,
             athlete_id,
@@ -312,7 +315,8 @@ class PlanService:
         session = PlannedSession(
             training_week_id=week.id,
             athlete_id=week.athlete_id,
-            planned_start_at=payload.planned_start_at,
+            planned_start_at=(payload.planned_start_at.astimezone(timezone.utc)
+                              if payload.planned_start_at.tzinfo else payload.planned_start_at),
             name=payload.name,
             sport=payload.sport,
             training_setup_id=
@@ -328,7 +332,10 @@ class PlanService:
         )
 
         self.db.add(session)
-        self.db.commit()
+        if commit:
+            self.db.commit()
+        else:
+            self.db.flush()
         self.db.refresh(session)
 
         return self._planned_session(session)

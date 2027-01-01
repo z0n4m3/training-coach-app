@@ -517,24 +517,16 @@ class SessionMatcher:
             canonical.duration_s,
         )
 
-        if duration_score is not None:
-            score = (
-                DURATION_WEIGHT
-                * duration_score
-                + DAY_WEIGHT
-                * day_score
-                + CLOCK_WEIGHT
-                * clock_score
-            )
-
+        flexible = (plan.workout_structure or {}).get("flexible_time") is True
+        if duration_score is None:
+            weights = (0, 0.75, 0 if flexible else 0.25)
+        elif flexible:
+            base = DURATION_WEIGHT + DAY_WEIGHT
+            weights = (DURATION_WEIGHT / base, DAY_WEIGHT / base, 0)
         else:
-            # Without duration we remain
-            # conservative because weekday
-            # alone is weak evidence.
-            score = (
-                0.75 * day_score
-                + 0.25 * clock_score
-            )
+            weights = (DURATION_WEIGHT, DAY_WEIGHT, CLOCK_WEIGHT)
+        score = (weights[0] * (duration_score or 0)
+                 + weights[1] * day_score + weights[2] * clock_score)
 
         absolute_start_delta_s = abs(
             (
@@ -566,12 +558,12 @@ class SessionMatcher:
             "schedule_shifted":
                 day_shift != 0,
             "absolute_start_delta_s":
-                round(
+                None if flexible else round(
                     absolute_start_delta_s,
                     3,
                 ),
             "clock_delta_s":
-                round(
+                None if flexible else round(
                     clock_delta_s,
                     3,
                 ),
@@ -581,7 +573,7 @@ class SessionMatcher:
                     6,
                 ),
             "clock_score":
-                round(
+                None if flexible else round(
                     clock_score,
                     6,
                 ),
@@ -589,14 +581,8 @@ class SessionMatcher:
                 duration_ratio,
             "duration_score":
                 duration_score,
-            "weights": {
-                "duration":
-                    DURATION_WEIGHT,
-                "day":
-                    DAY_WEIGHT,
-                "clock":
-                    CLOCK_WEIGHT,
-            },
+            "weights": dict(zip(("duration", "day", "clock"), weights)),
+            "flexible_time": flexible,
             "threshold":
                 AUTO_MATCH_THRESHOLD,
             "ambiguity_margin":

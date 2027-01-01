@@ -35,6 +35,8 @@ class PerformanceTestService:
     def create(
         self,
         payload: PerformanceTestCreate,
+        *,
+        capture_key: str | None = None,
     ) -> dict:
         athlete = self.db.get(
             Athlete,
@@ -282,6 +284,7 @@ class PerformanceTestService:
             devices[source_id] = device
 
         test = PerformanceTest(
+            capture_key=capture_key,
             athlete_id=payload.athlete_id,
             canonical_session_id=
                 payload.canonical_session_id,
@@ -507,6 +510,8 @@ class PerformanceTestService:
                 test.tested_at,
             "protocol_data":
                 test.protocol_data,
+            "voided_at": test.voided_at,
+            "void_reason": test.void_reason,
             "notes":
                 test.notes,
             "results":

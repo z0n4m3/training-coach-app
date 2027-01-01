@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any, Iterator
 
 
@@ -36,6 +37,7 @@ def _number(
     except (
         TypeError,
         ValueError,
+        OverflowError,
     ) as exc:
         raise ValueError(
             f"{field} must be numeric"
@@ -52,7 +54,7 @@ def normalize_cadence_target(
 
     mode = raw.get("mode")
 
-    if mode not in CADENCE_MODES:
+    if not isinstance(mode, str) or mode not in CADENCE_MODES:
         raise ValueError(
             "cadence mode must be "
             "'self_selected' or 'range'"
@@ -93,7 +95,9 @@ def normalize_cadence_target(
     )
 
     if (
-        minimum < MIN_VALID_RPM
+        not isfinite(minimum)
+        or not isfinite(maximum)
+        or minimum < MIN_VALID_RPM
         or maximum > MAX_VALID_RPM
     ):
         raise ValueError(
@@ -108,7 +112,7 @@ def normalize_cadence_target(
 
     intent = raw.get("intent")
 
-    if intent not in CADENCE_INTENTS:
+    if not isinstance(intent, str) or intent not in CADENCE_INTENTS:
         raise ValueError(
             "range cadence requires intent: "
             "low_cadence, high_cadence, "
@@ -222,3 +226,48 @@ def validate_cadence_targets(
         targets=targets,
         workout_structure=workout_structure,
     )
+
+
+def analyze_cadence_segment(
+    *,
+    target: dict | None,
+    cadence_rpm: list[float | None],
+    start_s: int,
+    end_s: int,
+) -> dict:
+    """Analyze [start_s, end_s) on a session-relative, 1 Hz timeline."""
+    if not 0 <= start_s < end_s:
+        raise ValueError("expected 0 <= start_s < end_s")
+
+    bounds = normalize_cadence_target(target) if target is not None else None
+    assess = bounds is not None and bounds["mode"] == "range"
+    duration = end_s - start_s
+    observed = in_range = 0
+
+    for index in range(start_s, min(end_s, len(cadence_rpm))):
+        rpm = cadence_rpm[index]
+        # Zero is recorded coasting, distinct from a missing sensor value.
+        if rpm is None:
+            continue
+        observed += 1
+        if assess and bounds["min_rpm"] <= rpm <= bounds["max_rpm"]:
+            in_range += 1
+
+    status = "not_applicable"
+    if assess:
+        if observed == 0:
+            status = "no_data"
+        elif observed < duration:
+            status = "partial"
+        else:
+            status = "complete"
+
+    return {
+        "status": status,
+        "duration_s": duration,
+        "observed_s": observed,
+        "missing_s": duration - observed,
+        "coverage_ratio": observed / duration,
+        "in_range_s": in_range if assess and observed else None,
+        "in_range_ratio": in_range / observed if assess and observed else None,
+    }

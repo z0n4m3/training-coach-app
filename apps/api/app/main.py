@@ -1,6 +1,11 @@
 from fastapi import FastAPI
 from app.api.routes import (
+    cadence,
+    calendar,
     coach_decisions,
+    coaching,
+    strategy,
+    chat,
     cycling_equipment,
     dev,
     health,
@@ -12,10 +17,16 @@ from app.api.routes import (
     sync,
     training_setups,
     weekly_reviews,
+    weekly_plan,
+    adjustment,
+    knowledge,
+    test_lab,
+    workflow,
 )
 
 app = FastAPI(title="Training Coach API", version="0.1.0")
 app.include_router(health.router)
+app.include_router(cadence.router)
 app.include_router(coach_decisions.router)
 app.include_router(dev.router)
 app.include_router(sync.router)
@@ -27,3 +38,12 @@ app.include_router(performance_tests.router)
 app.include_router(cycling_equipment.router)
 app.include_router(training_setups.router)
 app.include_router(weekly_reviews.router)
+app.include_router(calendar.router)
+app.include_router(coaching.router)
+app.include_router(chat.router)
+app.include_router(strategy.router)
+app.include_router(weekly_plan.router)
+app.include_router(adjustment.router)
+app.include_router(knowledge.router)
+app.include_router(test_lab.router)
+app.include_router(workflow.router)

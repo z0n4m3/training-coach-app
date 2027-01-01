@@ -114,6 +114,7 @@ class PerformanceTestAnalysisService:
             .where(
                 PerformanceTest.athlete_id
                 == athlete_id,
+                PerformanceTest.voided_at.is_(None),
                 result_a.power_source_id
                 == source_a_id,
                 result_b.power_source_id
@@ -469,6 +470,7 @@ class PerformanceTestAnalysisService:
             .where(
                 PerformanceTest.athlete_id
                 == athlete_id,
+                PerformanceTest.voided_at.is_(None),
                 PerformanceTest.test_type
                 == "ftp",
                 PerformanceTest.environment
@@ -498,7 +500,7 @@ class PerformanceTestAnalysisService:
 
         rows = self.db.execute(
             query.order_by(
-                PerformanceTest.tested_at.desc()
+                PerformanceTest.tested_at.desc(), PerformanceTest.created_at.desc(), PerformanceTest.id.desc()
             )
         ).all()
 

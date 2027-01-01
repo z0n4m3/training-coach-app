@@ -1,0 +1,298 @@
+[
+  {
+    "method": "cycling-stream-v1",
+    "status": "available",
+    "duration_s": 6600,
+    "channels": {
+      "watts": {
+        "coverage": 1.0,
+        "average": 183.09
+      },
+      "heartrate": {
+        "coverage": 1.0,
+        "average": 138.5
+      },
+      "cadence": {
+        "coverage": 1.0,
+        "average": 84.0
+      }
+    },
+    "interval": {
+      "status": "no_supported_steps",
+      "repetitions": []
+    },
+    "decoupling": {
+      "status": "steady_estimate",
+      "drift_pct": 5.5,
+      "halves": [
+        {
+          "power_w": 184.0,
+          "hr_bpm": 135.0,
+          "ef": 1.363,
+          "coverage": 1.0,
+          "start_s": 600,
+          "end_s": 3300
+        },
+        {
+          "power_w": 182.89,
+          "hr_bpm": 142.0,
+          "ef": 1.2879,
+          "coverage": 1.0,
+          "start_s": 3300,
+          "end_s": 6000
+        }
+      ]
+    },
+    "durability": {
+      "status": "observed_peaks",
+      "windows": [
+        {
+          "seconds": 300,
+          "early_w": 184.0,
+          "late_w": 184.0,
+          "late_early_pct": 100.0,
+          "early_start_s": 0,
+          "late_start_s": 4400,
+          "measured_work_before_late_kj": 809.6,
+          "work_coverage": 1.0
+        },
+        {
+          "seconds": 1200,
+          "early_w": 184.0,
+          "late_w": 183.17,
+          "late_early_pct": 99.55,
+          "early_start_s": 0,
+          "late_start_s": 4400,
+          "measured_work_before_late_kj": 809.6,
+          "work_coverage": 1.0
+        }
+      ],
+      "measured_work_kj": 1208.4,
+      "work_coverage": 1.0
+    },
+    "source": {
+      "recording_source": "Garmin",
+      "selected": {
+        "watts": true,
+        "heartrate": true,
+        "cadence": true
+      }
+    },
+    "comparable": [],
+    "sample_np_w": 183.1
+  },
+  {
+    "method": "cycling-stream-v1",
+    "status": "available",
+    "duration_s": 3000,
+    "channels": {
+      "watts": {
+        "coverage": 1.0,
+        "average": 148.0
+      },
+      "heartrate": {
+        "coverage": 1.0,
+        "average": 121.0
+      },
+      "cadence": {
+        "coverage": 1.0,
+        "average": 88.0
+      }
+    },
+    "interval": {
+      "status": "no_supported_steps",
+      "repetitions": []
+    },
+    "decoupling": {
+      "status": "too_short"
+    },
+    "durability": {
+      "status": "too_short",
+      "windows": []
+    },
+    "source": {
+      "recording_source": "MyWhoosh",
+      "selected": {
+        "watts": true,
+        "heartrate": true,
+        "cadence": true
+      }
+    },
+    "comparable": [],
+    "sample_np_w": 148.0
+  },
+  {
+    "method": "cycling-stream-v1",
+    "status": "available",
+    "duration_s": 4500,
+    "channels": {
+      "watts": {
+        "coverage": 1.0,
+        "average": 184.92
+      },
+      "heartrate": {
+        "coverage": 1.0,
+        "average": 143.92
+      },
+      "cadence": {
+        "coverage": 1.0,
+        "average": 92.0
+      }
+    },
+    "interval": {
+      "status": "confirmed_schedule",
+      "offset_s": 0,
+      "repetitions": [
+        {
+          "number": 1,
+          "start_s": 900,
+          "end_s": 1620,
+          "metrics": {
+            "watts": {
+              "coverage": 1.0,
+              "average": 229.0,
+              "target": [216.0, 229.5],
+              "within_range": 1.0,
+              "average_in_range": true
+            },
+            "heartrate": {
+              "coverage": 1.0,
+              "average": 155.0
+            },
+            "cadence": {
+              "coverage": 1.0,
+              "average": 92.0
+            }
+          }
+        },
+        {
+          "number": 2,
+          "start_s": 1920,
+          "end_s": 2640,
+          "metrics": {
+            "watts": {
+              "coverage": 1.0,
+              "average": 223.0,
+              "target": [216.0, 229.5],
+              "within_range": 1.0,
+              "average_in_range": true
+            },
+            "heartrate": {
+              "coverage": 1.0,
+              "average": 159.0
+            },
+            "cadence": {
+              "coverage": 1.0,
+              "average": 92.0
+            }
+          }
+        },
+        {
+          "number": 3,
+          "start_s": 2940,
+          "end_s": 3660,
+          "metrics": {
+            "watts": {
+              "coverage": 1.0,
+              "average": 213.0,
+              "target": [216.0, 229.5],
+              "within_range": 0.0,
+              "average_in_range": false
+            },
+            "heartrate": {
+              "coverage": 1.0,
+              "average": 163.0
+            },
+            "cadence": {
+              "coverage": 1.0,
+              "average": 92.0
+            }
+          }
+        }
+      ]
+    },
+    "decoupling": {
+      "status": "interval_context"
+    },
+    "durability": {
+      "status": "too_short",
+      "windows": []
+    },
+    "source": {
+      "recording_source": "MyWhoosh",
+      "selected": {
+        "watts": true,
+        "heartrate": true,
+        "cadence": true
+      }
+    },
+    "comparable": [],
+    "sample_np_w": 194.6
+  },
+  {
+    "method": "cycling-stream-v1",
+    "status": "available",
+    "duration_s": 3600,
+    "channels": {
+      "watts": {
+        "coverage": 1.0,
+        "average": 159.0
+      },
+      "heartrate": {
+        "coverage": 1.0,
+        "average": 128.0
+      },
+      "cadence": {
+        "coverage": 1.0,
+        "average": 87.0
+      }
+    },
+    "interval": {
+      "status": "no_supported_steps",
+      "repetitions": []
+    },
+    "decoupling": {
+      "status": "steady_estimate",
+      "drift_pct": 3.08,
+      "halves": [
+        {
+          "power_w": 159.0,
+          "hr_bpm": 126.0,
+          "ef": 1.2619,
+          "coverage": 1.0,
+          "start_s": 600,
+          "end_s": 1800
+        },
+        {
+          "power_w": 159.0,
+          "hr_bpm": 130.0,
+          "ef": 1.2231,
+          "coverage": 1.0,
+          "start_s": 1800,
+          "end_s": 3000
+        }
+      ]
+    },
+    "durability": {
+      "status": "too_short",
+      "windows": []
+    },
+    "source": {
+      "recording_source": "MyWhoosh",
+      "selected": {
+        "watts": true,
+        "heartrate": true,
+        "cadence": true
+      }
+    },
+    "comparable": [
+      {
+        "day": "Przykładowa jazda",
+        "duration_s": 3600,
+        "power_w": 158,
+        "drift_pct": 4.1
+      }
+    ],
+    "sample_np_w": 159.0
+  }
+]

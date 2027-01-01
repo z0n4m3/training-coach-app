@@ -18,3 +18,14 @@ def create_athlete(payload: AthleteCreate, db: Session = Depends(get_db)):
     db.add(athlete)
     db.commit()
     return {"athlete_id": str(athlete.id), "display_name": athlete.display_name}
+
+
+@router.get("/athletes")
+def list_athletes(db: Session = Depends(get_db)):
+    """Profile picker for the private, local development app."""
+    from sqlalchemy import select
+
+    return [
+        {"athlete_id": str(row.id), "display_name": row.display_name}
+        for row in db.scalars(select(Athlete).order_by(Athlete.created_at))
+    ]

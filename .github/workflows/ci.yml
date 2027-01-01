@@ -61,6 +61,12 @@ jobs:
         working-directory: apps/api
         run: alembic upgrade head
 
+      - name: Integrated coaching workflow (PostgreSQL)
+        working-directory: apps/api
+        env:
+          WORKFLOW_USE_POSTGRES: "1"
+        run: pytest tests/test_workflow.py
+
       - name: API smoke test
         working-directory: apps/api
         run: |
@@ -69,7 +75,7 @@ jobs:
           trap 'kill $API_PID 2>/dev/null || true' EXIT
 
           for i in $(seq 1 20); do
-            if curl -fsS http://127.0.0.1:8000/health; then
+            if curl -fsS http://127.0.0.1:8000/ready; then
               exit 0
             fi
             sleep 1

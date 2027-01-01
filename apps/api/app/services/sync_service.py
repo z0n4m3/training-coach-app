@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
@@ -16,6 +17,7 @@ from app.models.entities import (
     SessionMetricSource,
     SourceActivity,
     SyncState,
+    User,
 )
 from app.services.canonicalizer import canonicalize
 from app.services.duplicate_engine import build_groups, score_duplicate
@@ -49,16 +51,26 @@ class IntervalsSyncService:
         return state
 
     def sync(self, athlete_id: uuid.UUID, days: int = 7, source_preference: str = "auto") -> dict:
-        athlete = self.db.get(Athlete, athlete_id)
+        athlete = self.db.scalar(select(Athlete).where(Athlete.id == athlete_id).with_for_update())
         if athlete is None:
             raise ValueError("Unknown athlete_id")
 
-        newest = date.today()
+        from app.services.intervals_access import require
+        require(self.db, athlete_id)
+        user = self.db.get(User, athlete.user_id)
+        try:
+            zone = ZoneInfo(user.timezone)
+        except (ValueError, ZoneInfoNotFoundError):
+            zone = timezone.utc
+        newest = datetime.now(timezone.utc).astimezone(zone).date()
         oldest = newest - timedelta(days=max(1, min(days, 31)))
 
         state = self._get_or_create_sync_state(athlete_id)
         state.status = "running"
-        self.db.commit()
+        # Keep the athlete lock until canonical rebuild, matching, analysis and
+        # the successful sync checkpoint commit together. No orphan running
+        # flag survives a disconnected worker. Plan approvals use this lock.
+        self.db.flush()
 
         try:
             result = self._sync_window(
@@ -69,6 +81,7 @@ class IntervalsSyncService:
             )
         except Exception:
             self.db.rollback()
+            self.db.scalar(select(Athlete).where(Athlete.id == athlete_id).with_for_update())
             state = self._get_or_create_sync_state(athlete_id)
             state.status = "error"
             self.db.commit()
@@ -407,8 +420,6 @@ class IntervalsSyncService:
             athlete_id=athlete_id,
             canonical_ids=rebuilt_canonical_ids,
         )
-
-        self.db.commit()
 
         return {
             "window": {

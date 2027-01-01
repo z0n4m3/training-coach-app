@@ -1,35 +1,10 @@
 # Training Coach App
 
-Workflow coaching layer on top of Intervals.icu:
+[Start po polsku i audyt MVP](docs/MVP-PL.md)
 
-> plan -> execution -> athlete response -> interpretation -> decision -> next plan
+Private AI coaching workspace above Intervals.icu, MVP 11: strategy → plan → execution → analysis → athlete feedback → review → next plan. Use the private web interface at http://localhost:3000 after copying .env.example to .env and running `docker compose up -d --build`. The API applies migrations automatically; `GET http://localhost:8000/ready` confirms database readiness. Configure API credentials only on the backend, open the Dzisiaj workspace, and follow the Polish setup guide. Do not expose ports publicly; application authentication is not yet implemented.
 
-This repository contains the M0/M1 foundation and the first vertical slice:
-
-**Intervals.icu -> source activities -> duplicate detection -> canonical session**
-
-## Stack
-
-- API: FastAPI + SQLAlchemy + PostgreSQL + Alembic
-- Web: Next.js/TypeScript PWA shell
-- Integration: Intervals.icu REST API (personal API key for private MVP; OAuth later)
-
-## Quick start
-
-1. Copy environment file:
-   ```bash
-   cp .env.example .env
-   ```
-2. Put your Intervals personal API key in `.env`. Do **not** commit it.
-3. Start PostgreSQL and API:
-   ```bash
-   docker compose up --build db api
-   ```
-4. Run migration:
-   ```bash
-   docker compose exec api alembic upgrade head
-   ```
-5. Open API docs: `http://localhost:8000/docs`
+## Original API notes
 
 ## M0/M1 vertical slice
 

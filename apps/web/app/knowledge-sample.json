@@ -1,0 +1,83 @@
+[
+  {
+    "id": "heat-ioc",
+    "topic": "heat",
+    "tier": "consensus",
+    "year": "2023",
+    "title": "IOC consensus statement on recommendations and regulations for sport events in the heat",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36150754/",
+    "takeaway": "Aklimatyzacja do ciepła ma znaczenie przed startem w gorących warunkach. Dopasuj ekspozycję do zawodnika, warunków startu, zdrowia i regeneracji. Zapewnij nawodnienie, chłodzenie i możliwość natychmiastowego przerwania."
+  },
+  {
+    "id": "heat-active-meta",
+    "topic": "heat",
+    "tier": "review",
+    "year": "2026",
+    "title": "Exercise in hot or thermoneutral conditions? Comparative effectiveness on aerobic performance and physiological adaptations in the heat: A meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42637035/",
+    "takeaway": "Porównanie 23 badań wskazuje przewagę aktywnej ekspozycji na ciepło w adaptacji i wydolności w upale. Nie oznacza automatycznej poprawy FTP w chłodnych warunkach."
+  },
+  {
+    "id": "heat-passive-meta",
+    "topic": "heat",
+    "tier": "review",
+    "year": "2025",
+    "title": "The effect of post-exercise heat exposure (passive heat acclimation) on endurance exercise performance: a systematic review and meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39762944/",
+    "takeaway": "Korzyści wydolnościowe biernej ekspozycji po treningu są niepewne; pewność oszacowań niska lub bardzo niska. Nie zakładaj przewagi sauny ani gorącej kąpieli."
+  },
+  {
+    "id": "load-ioc",
+    "topic": "recovery",
+    "tier": "consensus",
+    "year": "2016",
+    "title": "How much is too much? (Part 1) IOC consensus statement on load in sport and risk of injury",
+    "url": "https://bjsm.bmj.com/content/50/17/1030",
+    "takeaway": "Łącz pomiary obciążenia z reakcją subiektywną, stresem pozasportowym i regeneracją. Żaden pojedynczy wskaźnik nie przewiduje niezawodnie złej adaptacji."
+  },
+  {
+    "id": "strength-meta",
+    "topic": "strength",
+    "tier": "review",
+    "year": "2026",
+    "title": "Heavy strength training effects on physiological determinants of endurance cyclist performance: a systematic review with meta-analysis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40632222/",
+    "takeaway": "Ciężki trening siłowy może poprawić ekonomię, moc beztlenową i wynik kolarski; pewność dowodów jest niska i optymalny protokół pozostaje nieustalony."
+  },
+  {
+    "id": "durability-maunder",
+    "topic": "endurance",
+    "tier": "review",
+    "year": "2021",
+    "title": "The Importance of 'Durability' in the Physiological Profiling of Endurance Athletes",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33886100/",
+    "takeaway": "Przegląd narracyjny: zmiany parametrów fizjologicznych w trakcie długiego wysiłku mają znaczenie dla profilu wydolności. Rozróżniaj moment wystąpienia i wielkość pogorszenia."
+  },
+  {
+    "id": "durability-field-2025",
+    "topic": "endurance",
+    "tier": "study",
+    "year": "2025",
+    "title": "Reliability of the durability concept in professional cyclists: a field-based study",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40373793/",
+    "takeaway": "Badanie terenowe 18 zawodowych kolarzy: maksymalne obserwowane moce po skumulowanej pracy były powtarzalne. Wynik nie waliduje porównania dowolnych okien spokojnej jazdy ani uniwersalnego progu dla amatorów; potrzebny jest porównywalny wysiłek."
+  },
+  {
+    "id": "ftp20-macinnis",
+    "topic": "endurance",
+    "tier": "study",
+    "year": "2019",
+    "title": "The Reliability of 4-Minute and 20-Minute Time Trials and Their Relationships to Functional Threshold Power in Trained Cyclists",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29809063/",
+    "takeaway": "W małym badaniu u trenowanych kolarzy testy 20 min były powtarzalne, a wyniki powiązane z mocą w teście 60 min. Nie oznacza to identyczności wyników u każdego zawodnika."
+  },
+  {
+    "id": "ftp20-lactate",
+    "topic": "endurance",
+    "tier": "study",
+    "year": "2021",
+    "title": "Functional Threshold Power Is Not Equivalent to Lactate Parameters in Trained Cyclists",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31269000/",
+    "takeaway": "95% mocy 20 min jest przybliżeniem terenowym. Duża zmienność indywidualna względem parametrów mleczanowych wyklucza utożsamienie FTP z fizjologicznym progiem."
+  }
+]

@@ -827,6 +827,12 @@ class TrainingSetupDevice(Base):
 
 class PerformanceTest(Base):
     __tablename__ = "performance_tests"
+    __table_args__ = (
+        UniqueConstraint("athlete_id", "capture_key", name="uq_performance_test_capture"),
+    )
+    capture_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    voided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    void_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     id: Mapped[uuid.UUID] = mapped_column(
         primary_key=True,
@@ -1419,3 +1425,86 @@ class CoachDecision(Base):
         DateTime(timezone=True),
         default=utcnow,
     )
+
+
+class CoachingProfile(Base):
+    __tablename__ = "coaching_profiles"
+
+    athlete_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("athletes.id", ondelete="CASCADE"), primary_key=True
+    )
+    revision: Mapped[int] = mapped_column(Integer, nullable=False)
+    preferences: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class CoachTurn(Base):
+    __tablename__ = "coach_turns"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    athlete_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("athletes.id", ondelete="CASCADE"), index=True
+    )
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    model: Mapped[str] = mapped_column(String(128))
+    proposal: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    state: Mapped[str] = mapped_column(String(20))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SeasonStrategy(Base):
+    __tablename__ = "season_strategies"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    athlete_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("athletes.id", ondelete="CASCADE"), index=True
+    )
+    state: Mapped[str] = mapped_column(String(16))
+    basis: Mapped[dict] = mapped_column(JSON)
+    proposal: Mapped[dict] = mapped_column(JSON)
+    model: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class WeeklyPlan(Base):
+    __tablename__ = "weekly_plans"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    athlete_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("athletes.id", ondelete="CASCADE"), index=True
+    )
+    week_start: Mapped[date] = mapped_column(Date)
+    state: Mapped[str] = mapped_column(String(16))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    proposal: Mapped[dict] = mapped_column(JSON)
+    model: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ResearchCache(Base):
+    __tablename__ = "research_cache"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    attempted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    topics: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class PlanAdjustment(Base):
+    __tablename__ = "plan_adjustments"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    athlete_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("athletes.id", ondelete="CASCADE"), index=True)
+    week_start: Mapped[date] = mapped_column(Date)
+    state: Mapped[str] = mapped_column(String(16))
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    proposal: Mapped[dict] = mapped_column(JSON)
+    model: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SessionQuality(Base):
+    """Compact deterministic evidence for one physical session; no raw streams."""
+    __tablename__ = "session_quality"
+
+    canonical_session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("canonical_sessions.id", ondelete="CASCADE"), primary_key=True
+    )
+    fingerprint: Mapped[str] = mapped_column(String(64))
+    result: Mapped[dict[str, Any]] = mapped_column(JSON)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

@@ -66,6 +66,9 @@ class SessionFeedbackService:
         session_id: uuid.UUID,
         payload: SessionFeedbackUpdate,
     ) -> dict:
+        # Serialize evidence edits with plan/adjustment approvals.
+        from app.models.entities import Athlete
+        self.db.scalar(select(Athlete).where(Athlete.id == athlete_id).with_for_update())
         self._session(
             athlete_id=athlete_id,
             session_id=session_id,

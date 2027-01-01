@@ -127,3 +127,25 @@ def get_session(
         raise HTTPException(status_code=404, detail="Session not found")
 
     return session
+
+
+@router.post("/{session_id}/quality")
+def analyze_quality(
+    session_id: uuid.UUID,
+    athlete_id: uuid.UUID,
+    offset_s: int | None = Query(default=None, ge=0, lt=604800),
+    reset_alignment: bool = False,
+    db: Session = Depends(get_db),
+):
+    from app.models.entities import CanonicalSession
+    from app.services import session_quality
+
+    session = db.get(CanonicalSession, session_id)
+    if session is None or session.athlete_id != athlete_id:
+        raise HTTPException(status_code=404, detail="Session not found")
+    try:
+        result = session_quality.refresh(db, session, offset=offset_s, force=True,
+                                         reset_alignment=reset_alignment)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return {**result, "comparable": session_quality.comparable(db, session, result)}

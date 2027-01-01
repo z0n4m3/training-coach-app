@@ -139,12 +139,17 @@ class SessionQueryService:
             }
         )
 
+        from app.services import session_quality
+        result["quality"] = dict(session_quality.current(self.db, session))
+        result["quality"]["comparable"] = session_quality.comparable(self.db, session, result["quality"])
+
         result["sources"] = [
             {
                 "source_activity_id": source.id,
                 "provider": source.provider,
                 "provider_activity_id": source.provider_activity_id,
                 "recording_source": source.recording_source,
+                "sport": source.sport,
                 "name": source.name,
                 "role": link.role,
                 "duplicate_score": link.duplicate_score,
@@ -164,6 +169,7 @@ class SessionQueryService:
                 "source_activity_id": source.id,
                 "provider_activity_id": source.provider_activity_id,
                 "recording_source": source.recording_source,
+                "sport": source.sport,
             }
             for metric, source in metric_rows
         ]

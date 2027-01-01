@@ -14,6 +14,7 @@ from app.models.entities import (
     Device,
     PerformanceChangeProposal,
     PerformanceTest,
+    PerformanceTestResult,
 )
 from app.schemas.performance import (
     ZoneSetCreate,
@@ -53,6 +54,8 @@ class PerformanceProposalService:
     def create_ftp_proposal(
         self,
         payload: FtpProposalCreate,
+        *,
+        expected_test_id: uuid.UUID | None = None,
     ) -> dict:
         self._athlete(
             payload.athlete_id
@@ -97,6 +100,8 @@ class PerformanceProposalService:
         test_id = evidence[
             "latest_test_id"
         ]
+        if expected_test_id is not None and test_id != expected_test_id:
+            raise ProposalConflictError("FTP evidence changed before proposal")
 
         test = self.db.scalar(
             select(
@@ -531,6 +536,30 @@ class PerformanceProposalService:
             raise LookupError(
                 "Source performance test not found"
             )
+
+        if source_test.voided_at is not None:
+            raise ProposalConflictError("Source test was withdrawn")
+        if source_test.protocol == "ftp20-v1" and current and current.get("power_zones"):
+            raise ProposalConflictError("Custom power zones require a separate review")
+        newer = self.db.scalar(select(PerformanceTest.id).join(
+            PerformanceTestResult, PerformanceTestResult.performance_test_id == PerformanceTest.id
+        ).where(
+            PerformanceTest.athlete_id == proposal.athlete_id,
+            PerformanceTestResult.athlete_id == proposal.athlete_id,
+            PerformanceTestResult.power_source_id == proposal.power_source_id,
+            PerformanceTest.test_type == "ftp",
+            PerformanceTest.voided_at.is_(None),
+            PerformanceTest.environment == proposal.environment,
+            PerformanceTest.discipline == proposal.discipline,
+            PerformanceTest.tested_at > source_test.tested_at,
+            PerformanceTest.tested_at <= decision_at,
+        ).limit(1))
+        if newer is not None:
+            proposal.status = "superseded"
+            proposal.decided_at = decision_at
+            proposal.decision_note = "A newer test is available"
+            self.db.commit()
+            raise ProposalConflictError("FTP proposal is stale because a newer test exists")
 
         effective_from = (
             payload.effective_from
